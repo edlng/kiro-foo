@@ -576,7 +576,7 @@
       "id": "skill:pr-comment-humanizer",
       "type": "skill",
       "name": "pr-comment-humanizer",
-      "description": "Rewrites PR review comments to match the author's terse, direct code review voice. Strips AI phrasing and produces short imperatives, parenthetical precision, a \"nit\" prefix for minor things, \"we should\" framing, verifying questions, and links instead of explanations. Use when drafting or polishing PR review comments before posting.",
+      "description": "Rewrites PR review comments to match the author's terse, direct code review voice. Strips AI phrasing and uses short imperatives, precise code references, a \"nit\" prefix for minor things, \"we should\" framing, verifying questions, and concise links. Use when drafting or polishing PR review comments before posting.",
       "category": "Writing & Documentation",
       "platforms": [
         "claude",
@@ -587,7 +587,7 @@
         "universal": "skills/universal/pr-comment-humanizer/SKILL.md"
       },
       "sourcePath": "skills/universal/pr-comment-humanizer/SKILL.md",
-      "excerpt": "PR Comment Humanizer Rewrite PR review comment text to match this specific voice: terse, direct, imperative. No warmup, no hedging, no AI vocabulary. Voice Profile Derived from real PR comments at https://github.com/edlng/ChatDev/pull/1. **Core traits:** - **Brutally terse.** If one line does it, us"
+      "excerpt": "PR comment humanizer Rewrite PR review comment text to match this specific voice. Keep it terse, direct, and conversational. Preserve the finding, requested change, severity, and level of certainty. Voice profile Short GitHub reviews set the tone. Professional technical Slack replies refine patterns"
     },
     {
       "id": "skill:principle-attack-the-premise",
@@ -644,7 +644,7 @@
       "id": "skill:principle-explain-the-number",
       "type": "skill",
       "name": "principle-explain-the-number",
-      "description": "Apply before you trust, report, or act on a number you measured: a speedup, a regression, a throughput, a latency, or an eval result. Find what limits it, and rule out that it measured something other than the work you think.",
+      "description": "Apply before you measure, and before you trust, report, or act on a number you measured: a speedup, a regression, a throughput, a latency, or an eval result. Find what limits it, and rule out that it measured something other than the work you think.",
       "category": "Other",
       "platforms": [
         "claude",

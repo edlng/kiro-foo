@@ -33,3 +33,7 @@ Present the explanation. Light edits for clarity or context from the conversatio
 ## Output format
 
 The explanation uses the sections defined in `references/explainer-prompt.md`, dropping any that do not apply: Overview, Key Concepts, How It Works, Where Things Live, Gotchas.
+
+## Visuals (on request only)
+
+Add a diagram only when the user asks for a diagram, visual, picture, or drawing. Otherwise write no files. When asked, write a JSON spec with a few boxes, short labels, and labeled arrows, then run `node ../_shared/svg-diagram.mjs <spec.json> <out.svg>`. The path is relative to this skill's directory, and the script's header documents the spec. It lays every box out on a grid at one size, so the diagram lines up. Do not hand-write SVG. Put both files in a new directory from `mktemp -d`, then open the SVG with `open -a "Google Chrome" <file>`. Do not use Mermaid.

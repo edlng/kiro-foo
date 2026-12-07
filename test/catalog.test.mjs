@@ -69,23 +69,40 @@ const UNIVERSAL_SKILL_NAMES = [
   'benchmark-checklist',
   'blast-radius',
   'code-review-excellence',
+  'correct',
   'crash-course',
   'daily-log',
   'how',
   'implement-task',
+  'in-your-own-words',
   'pr-comment-humanizer',
+  'principle-attack-the-premise',
+  'principle-boundary-discipline',
+  'principle-encode-lessons-in-structure',
   'principle-explain-the-number',
+  'principle-fix-root-causes',
+  'principle-guard-the-context-window',
   'principle-make-operations-idempotent',
+  'principle-minimize-reader-load',
+  'principle-prove-it-works',
   'principle-separate-before-serializing-shared-state',
+  'principle-sequence-verifiable-units',
+  'principle-subtract-before-you-add',
   'principle-test-behavior-not-implementation',
+  'reflect',
   'review-addressed-comments',
   'review-code',
   'review-pr',
+  'sharpen',
+  'show-me-your-work',
   'tdd',
+  'teach',
+  'technical-writing',
   'unslop',
   'update-skill',
   'update-sysprompts',
   'why',
+  'write-issue',
   'write-pr',
   'write-pr-comments',
 ];
@@ -108,32 +125,57 @@ const SUPERPOWERS_SKILL_NAMES = new Set([
 ]);
 
 const UNIVERSAL_SOURCE_SNAPSHOT = [
-  'benchmark-checklist/SKILL.md 5197c3779e7f84e2d21965e8b23b26c2f56b04ef6ee3cd0301aac9c6d82709cf 0644',
+  'benchmark-checklist/SKILL.md e3044e7c8f6c8e1d182a462d77f18fdae69ae1d3d5f31dd6b82886586ca7f950 0644',
   'blast-radius/SKILL.md e15ce604ed5202c0750c344972d1c7d1c9f6deecbb6b7d968d357e5085d16b3d 0644',
   'code-review-excellence/SKILL.md 464ce0078951cdb318fa4ebb1ac307f391b1f0acdc8cbba90b14071bdf68058f 0644',
+  'correct/SKILL.md e347045d00c967a0b831ef883cc6ac79d21329aa10b5968637df95de7febf0ba 0644',
+  'correct/agents/openai.yaml a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94 0644',
   'crash-course/SKILL.md 4f379d601320cf816ab26d33e84d8fc943e0b1304677388f74f00cf783ea9620 0644',
   'crash-course/agents/openai.yaml a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94 0644',
-  'daily-log/SKILL.md 4054ce0816d8e78c6ebad71191322a784076f0e169fc119f726107bdb2699df0 0644',
+  'daily-log/SKILL.md e99989f84cbcead8a285c40c53812a82f55fb8c59d5f1d840a1cc904826740df 0644',
   'daily-log/agents/openai.yaml a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94 0644',
-  'how/SKILL.md 9f6c00a2482d5e4162dd58f0a867bdcae957320867ce937bddc9236566dc7cd0 0644',
+  'how/SKILL.md 541153ed2bc667660340a28a66eb5238889fd626521d11707ae46df44157ef30 0644',
   'how/references/explainer-prompt.md ddb89cebefc24e2b54517a331aedfe045b6971e101f45c71b8cef4cccff45bff 0644',
-  'how/references/explorer-prompt.md a3b44a6e5bb16a6d4d1cac19db8ed5322ffd5f5f5d45baca4e73990ca096f8be 0644',
+  'how/references/explorer-prompt.md 6300128385ee940fd42ecb84b0e623435440a2dc283eae54ee4a52ba56947ba1 0644',
   'implement-task/SKILL.md 3cd80214c9dfdbf5fdc3ac6e5eed29b4905c54400159b604079e240bcf01e785 0644',
   'implement-task/agents/openai.yaml a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94 0644',
+  'in-your-own-words/SKILL.md fa8ba74e27d7be371dc270ec78bbf816411477d0dfab185356c861ac8dd413ad 0644',
+  'in-your-own-words/agents/openai.yaml a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94 0644',
   'pr-comment-humanizer/SKILL.md 0e54363f80e6b904198a379e5cbc30444287ae2309c291ad0d135f0fe10b22b2 0644',
-  'principle-explain-the-number/SKILL.md 5801620f8fbf9194276de8ce73ce0842acbe543d28ee1e224d1aebc6f821acf6 0644',
-  'principle-make-operations-idempotent/SKILL.md 6ff9aed07af7c3e57c4ef247f1a236b6ffdd1b294732cfedb9845413395d659c 0644',
+  'principle-attack-the-premise/SKILL.md 523c2584644cf4746c07e27de6222a7b98434c0dc5c96cdf13428150a1919e5a 0644',
+  'principle-boundary-discipline/SKILL.md 29852b3ab0e3b043c62318751f445a38fedb36f3b050e71e80aab41fb08a8b00 0644',
+  'principle-encode-lessons-in-structure/SKILL.md d10983ec0f3637b6e114ed25dc0f6720a40f302e2165223a17ee2372b46afc68 0644',
+  'principle-explain-the-number/SKILL.md 826cafad8454fe0e37d8ad73236766770428eed4c79a1ac75e2b488dd43a539b 0644',
+  'principle-fix-root-causes/SKILL.md e148a7bdbb56c9e1b1382d9fd2c2239acf672b98dfd0027458884dc33c30a71b 0644',
+  'principle-guard-the-context-window/SKILL.md 478752e80498d65c173f52c95db65322bbc98fb31139e406e160e54a5a11aa2b 0644',
+  'principle-make-operations-idempotent/SKILL.md 74d80172141c4b4bad93220b092e4aac563c3a5b9b4b678dcb4e3ec415e3b69d 0644',
+  'principle-minimize-reader-load/SKILL.md 5ad6854f7824aa73cb517f996c715499ff92989b53076c017ad83737986c0b00 0644',
+  'principle-prove-it-works/SKILL.md 89b9eb71b5d20d258830b31569ec47b7295441ae8e66178dddd0076d02ed8c87 0644',
   'principle-separate-before-serializing-shared-state/SKILL.md 8b1770a78e89adb0076a30aba568d0a9fe3072048a96d908eff1b20394161d60 0644',
-  'principle-test-behavior-not-implementation/SKILL.md dd4631068333a554e3362e8fa519cb70f97bcdda76f6ecf679d63c866e02a739 0644',
+  'principle-sequence-verifiable-units/SKILL.md 7c7c3563f3886aa7fe19f45947ef5176964b44f9595f0e913a55e05486cf993f 0644',
+  'principle-subtract-before-you-add/SKILL.md a273e3955fc39223088149d7a1a955b5d44e143fd1d9d4c8e4945353b8b81344 0644',
+  'principle-test-behavior-not-implementation/SKILL.md 0d1092aefb21dbf94a1a0af5534e1679b944c5b6d2b38103fd57d1ed571514a2 0644',
+  'reflect/SKILL.md 4fd4d95f6ace015a297b12beac33fad0973ce828fc83df632b2cf9f5c56516f9 0644',
+  'reflect/agents/openai.yaml a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94 0644',
+  'reflect/references/reviewer.md ae738095d819767ac1bc4ca22a534820447890eed41746878d8815245efbab6d 0644',
+  'reflect/references/synthesis.md 205554f959c1660a3b155ee08572ac7c7e324754850914bb5b3c0c6037ac8164 0644',
   'review-addressed-comments/SKILL.md 25283cb89fd71a42553277c6617f14d6b2e382af157450f617414592616b8806 0644',
   'review-addressed-comments/agents/openai.yaml a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94 0644',
   'review-code/SKILL.md 97463cdb6e0885fd9c94b3c34773ca8ffb3e3de6daa5ca8c1139b8d540dd9a09 0644',
-  'review-pr/SKILL.md 0a969bf464faa443ddc8689b3bb7fd716deb07b784571f89cd844caf5ebd0a87 0644',
+  'review-pr/SKILL.md 10d52db42ae2e60a23eff3e7da1d93554b68575e80193ff8e39a6a44e267d81e 0644',
   'review-pr/agents/openai.yaml a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94 0644',
+  'sharpen/SKILL.md 563dfc460c605d311e650726288e2f1cbd61eab817db178d6e7e29643e07e7a2 0644',
+  'sharpen/agents/openai.yaml a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94 0644',
+  'show-me-your-work/SKILL.md 841416b161e178712173cd208fdd49e4150d1456ca25a16d7ce82f50955a98da 0644',
+  'show-me-your-work/references/decision-log-template.tsv 6779378006a2f5225e8c06deb84f1d913fb532041ebbb6e50d94600bfe3f4b76 0644',
+  'show-me-your-work/scripts/log.sh a65a4bc5fb7cdeadbdb7b7ff1ca4682f4d9c42420942b2977cd17b46c4ac338e 0755',
   'tdd/SKILL.md c80ccd382d26288085623e307aeafa91e0a23dc36b3f64030e72793ff070037d 0644',
-  'unslop/SKILL.md 14238c311775822a2b88aaa8f5ed2edcc6045c2bcd344dff03cb46d372cf396a 0644',
+  'teach/SKILL.md 90640fb2d44a1eb669cd0aee7a164be6ede554282b6c201dd7c9e3f7f57b5206 0644',
+  'teach/agents/openai.yaml a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94 0644',
+  'technical-writing/SKILL.md 16eaafb3bc672d6a5c18fbd088b25c1086f63cd434cceaa9435dbb230e4f69d6 0644',
+  'unslop/SKILL.md aba6db26aca62bafc06f93e8e2d45aa5c3962e1a02d7d1ca57b394d711b922e9 0644',
   'unslop/agents/openai.yaml a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94 0644',
-  'update-skill/SKILL.md 4a51ac9f243a296b654c1a13aab98cbd96c9bae140a47fc3849ac6f603d269d9 0644',
+  'update-skill/SKILL.md f203868fee98ce1c8f7879a48e17f5bf5e1cf86b07b612017731859e9b6f869f 0644',
   'update-skill/agents/openai.yaml a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94 0644',
   'update-sysprompts/SKILL.md 158a32405176f772b929a3e390761e540b53f4522972cec0a60cec4af9113b73 0644',
   'update-sysprompts/agents/openai.yaml a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94 0644',
@@ -146,9 +188,10 @@ const UNIVERSAL_SOURCE_SNAPSHOT = [
   'why/references/sources/pippin.md 6068b4add52455585c181e0bf59fd104446a0551e32d00985380ceb608c7c656 0644',
   'why/references/sources/wiki.md a3a7a019ede6546b960004bffb9e9fcb52ad724f26b3706a6265daaf1ea922b8 0644',
   'why/references/synthesizer-prompt.md 733a3e9cf897b1aca56aaddeae01a3832e4bfed024c2f602db2d1bf807d7a73b 0644',
-  'write-pr/SKILL.md 2fb73d049382cfd1847f1f7734a3477f669e8fcde6312dab37b1eb4befcf05b6 0644',
-  'write-pr-comments/SKILL.md 491bba1eca8765a414411bc5fd51aec359c366bdbdd6d672f210b206b15a114a 0644',
+  'write-issue/SKILL.md 13868152ef77a7d3ccec6dfbed7f818998bee9e730ad2d7c49515c6a38f66f1a 0644',
+  'write-pr-comments/SKILL.md 278d895d740dbbd1b45e77ffa479aa0f49a31786411fcfac1f4a71015002a155 0644',
   'write-pr-comments/agents/openai.yaml a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94 0644',
+  'write-pr/SKILL.md 3a7d641fb3adade8d487fed37cfaa10263ee6547ec8498e3e2a17458f3c3f054 0644',
 ].map((snapshot) => {
   const [relativePath, hash, mode] = snapshot.split(' ');
   return {
@@ -163,25 +206,25 @@ const CONCRETE_PROVIDER_ID =
   /\b(?:claude-(?:haiku|sonnet|opus)-[\w.-]+|openai\.gpt-[\w.-]+)\b/i;
 
 const KIRO_PROMPT_SHA256 = {
-  builder: '340286b6f9b8cc69ed680fc2b9a06a887cd02f0ff2f3b012d882ec8dde09f907',
-  'code-reviewer': 'bc4e2e9896deac8b0add3a14f4c1184488f64219d33485485ae301d0a1cdc907',
+  builder: 'a2ab3005bf9b72274690ae780e96a33a6588a90a528f36cdb19c41bed0bc3d66',
+  'code-reviewer': '1a5ddb3dd222bb30c4789b61574b89cc242f54f8939e7b265c3ab58a4980ddf0',
   explore: 'fa5ce2ea004cc1258061970f98d3916690f4db4e527df032430c8e950594face',
-  'photon-lead': 'b7a85077c67752a73ab4a07e0c803b244ef35ed38de74215e6c8a2e30d0c4390',
+  'photon-lead': 'c8516655ae87c2d2b0f972f9b8fb72eebcafa2712abb3e84f18928738a1d580d',
   'research-validator': 'c0b17309751b84a549e5587cd5cfdbc2be897ac74d8259948ad12ecd36024dfe',
   researcher: '0adcd287058b3e998032463dd41c43aaadfd5eddef413030cd5f5ef636a1a263',
-  tester: '0f2e6019409d2d404afc08bdcc5420a126b57bbe3f73765d6cb748796cbd0a45',
-  validator: '81752099f31e9c2fd3ea59697878a6daf5bbaac0ce9e1d100d112cd0489f9050',
+  tester: '2a872af0eb68fbb390bcfa90d5ef0597d1a2baa0645cece61beefb834ee35497',
+  validator: '765025ba094fa45a51ab77d67cada9a2a7570372f70619697dadd2ba2efd85dc',
 };
 
 const KIRO_JSON_SHA256 = {
-  builder: 'f455232eb0cbdbe8c00d93fe6e8f9970fddd1cd3651abe00a8784df887fda078',
-  'code-reviewer': 'da5a22b3cec3c0cd30fb63506b2f9530c2050d23ab749ecbc000b172cfc1feae',
+  builder: '5e37d98db3ccc2d14de457aeb5fd66d3aac0d132e6718b8ce00702a8022ef322',
+  'code-reviewer': 'a4da35181264bcb54fec1452020f4eb533dde15669729fc038e918f4dd152166',
   explore: 'c9288066fc5443680a6b9faed447e21da78ece2e1c49b2f79f3f57b9739d24e5',
-  'photon-lead': '4ab967e132f6d932314e23fd72bfc2bd27d9d0f7f30878123836c49399d850e6',
+  'photon-lead': '246b07c11d816d41893ababe3d920638d77ad2bc43db21c06484cc1e9903ac73',
   'research-validator': '36bddb25df064a14c45daef63f658e1823c04aafb82537abfa90cb469c93d30c',
   researcher: 'd234a3721fe7a6b666baf92fdcfb3b5512f3225a1d4076f21c1338882fe3a2e9',
-  tester: '2dadf5d1b11dd5d24360f5d3a82cc22cb56574a8ed17cceebd62fe0764557cc8',
-  validator: 'a34ec784b7e897149778e023ad0bcfe1c8a631acda9b8d6c428282723a249c5a',
+  tester: '0ea6a58a1f28d5aa0ddd8508a3bdba470c030c838a99495dd6e9297899293456',
+  validator: 'de286ba2adcd80c2950fe298c0bd6d0a28133e3ee7717819ada5f02c866f8232',
 };
 
 const FIXTURE_FILES = {
@@ -309,7 +352,7 @@ developer_instructions = "Test the fixture."
 `);
   }
 
-  for (let index = 1; index <= 21; index += 1) {
+  for (let index = 1; index <= 38; index += 1) {
     const name = `universal-${String(index).padStart(2, '0')}`;
     await writeFixtureFile(root, `skills/universal/${name}/SKILL.md`, `---
 name: ${name}
@@ -502,7 +545,7 @@ test('production universal skills preserve the complete source snapshot for both
   );
   assert.equal(
     universal.reduce((count, variant) => count + variant.files.length, 0),
-    41,
+    67,
   );
 
   const expectedFiles = UNIVERSAL_SOURCE_SNAPSHOT.map((source) => ({
@@ -559,7 +602,7 @@ test('production universal skills preserve the complete source snapshot for both
       };
     })
     .sort((left, right) => left.source.localeCompare(right.source));
-  assert.equal(claudeFiles.length, 41);
+  assert.equal(claudeFiles.length, 67);
   assert.deepEqual(claudeFiles, expectedInstallFiles);
   assert.deepEqual(claudeFiles, codexFiles);
 

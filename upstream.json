@@ -4,7 +4,7 @@
       "name": "pstack",
       "repo": "cursor/plugins",
       "branch": "main",
-      "ref": "7698375f92a729f8bb89d113c633dce9ff9dc6db",
+      "ref": "2776ddd2355d6d6c8747d3964600f28daf62f049",
       "license": "MIT",
       "skills": {
         "benchmark-checklist": "pstack/skills/benchmark-checklist",

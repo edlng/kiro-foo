@@ -156,26 +156,40 @@ Tone: direct, factual, and non-condescending. Avoid "simply", "just", and "obvio
 ### 4b. Temporary HTML report
 Create one complete HTML5 document at `/tmp/pr-review-<repo>-<number>-<timestamp>.html`, where `<repo>` is the lowercase repository basename with non-alphanumeric runs replaced by `-`, and `<timestamp>` is UTC `YYYYMMDD-HHMMSS`. The only companion file is the findings JSON in 4c.
 
-The report is an evidence dashboard, ordered as follows:
+The report is visual first. A reader should get the verdict, the risk, and the shape of the change from one screen without reading a paragraph. Show each fact as a color, a count, a bar, a chip, or a diagram, and put the supporting prose behind a `<details>` toggle. The chat report in 4a carries the full text, so the HTML does not repeat it in the open.
 
-1. PR title, metadata, recommended action, and severity counts.
-2. "What this PR does": intent, requirements, and implementation summary.
-3. Change map grouped by subsystem or directory, including each group's role.
-4. Validated findings grouped as important, nits, and pre-existing.
-5. Test coverage, untested behavior, and residual risk.
-6. Photon client consistency matrix when `photon_client_consistency.json` exists.
-7. Methodology and source links.
+Lay the page out in this order:
 
-Every `important` and `pre-existing` finding displays its source location, claim, exact evidence, reasoning, suggested fix, validator disposition, and Photon consistency verdict and evidence when applicable. The Photon matrix displays behavior, compared client, source type, verdict, reasoning, exact source snippet, and immutable `main` or relevant-PR link. A link without path-and-line evidence is not sufficient.
+1. **Verdict bar.** One full-width strip colored by the action (red for `Request changes`, green for `Approve`) with the PR title, author, and a link to the PR. Under it, a row of stat tiles: important, nits, pre-existing, files changed, `+additions`, and `-deletions`. Each tile is a large number with a one-word label.
+2. **What this PR does.** At most three short bullets, 15 words each. When the change has a flow with three or more parts (a request path, a lifecycle, a pipeline), add a diagram. Write a JSON spec with at most six boxes, labels of two to four words, and labeled arrows. Color a box `red` when it holds an important finding, `yellow` for a nit, and `green` for a changed part with no finding. Run `node ../_shared/svg-diagram.mjs <spec.json> <out.svg>` (the path is relative to this skill's directory; the script header documents the spec), and inline the resulting `<svg>` element in the page. Do not hand-write SVG and do not use Mermaid. Skip the diagram for a change with no flow, such as a rename or a docs edit.
+3. **Change map.** One horizontal bar per subsystem or directory, sized by lines changed, split green for additions and red for deletions, with the line counts and a dot per finding in that area, colored by severity. Add a role label of at most five words per bar. Draw the bars with CSS widths or inline SVG.
+4. **Findings.** One card per `important` and `pre-existing` finding, sorted by severity. A card shows a severity stripe on its left edge, a `file:line_range` chip, the claim in one sentence, and the evidence as a code block of one or two lines. Reasoning, suggested fix, validator disposition, and the Photon verdict and evidence sit in a `<details>` element under the card, closed by default. Show nits as a compact table with one row each: severity dot, `file:line`, claim.
+5. **Requirements and tests.** A checklist grid with one row per acceptance criterion from `requirements.md`: a check or cross icon for MET or MISSING, the criterion in at most ten words, and a test-coverage icon (covered, partial, none). Put residual risk in one sentence under the grid.
+6. **Photon client matrix** when `photon_client_consistency.json` exists. Rows are behaviors, columns are clients, and each cell is a colored verdict badge (green `ALIGNS`, red `DIVERGES`, amber `MIXED`, gray `INSUFFICIENT_EVIDENCE`). Clicking a cell's `<details>` shows the source type, reasoning, exact source snippet, and immutable `main` or relevant-PR link. A link without path-and-line evidence is not sufficient.
+7. **Blast radius** when `blast_radius.md` exists: the safety fact as one sentence and the evidence level as a 1-to-3 meter. Cleared risks go in a closed `<details>`.
+8. **Methodology and sources** in one closed `<details>` at the bottom.
 
-Use a restrained, high-contrast technical-report design:
-- System font stack, compact type, and zero letter spacing.
-- Neutral page background with white content surfaces. Reserve red, amber, green, and blue for distinct semantic states rather than a one-hue palette.
-- Maximum content width around 1280px, a stable two-column desktop summary, and a single-column layout below 760px.
+Condense each finding for the page. Do not paste the findings JSON fields verbatim. The JSON and the chat report keep the full text.
+- Claim: one sentence, at most 25 words.
+- Evidence: at most two quoted lines of 160 characters each. Cut a longer quote at a word boundary and end it with `…`. Show a measurement as the number pair it proves, such as `p50 22.7 → 26.3 ms at pool 32`, not the paragraph around it.
+- Reasoning: at most two sentences.
+- Suggested fix: one imperative sentence.
+- Validator: a badge (`ACCEPTED`, `DOWNGRADE`, and so on) plus at most one sentence that says what changed. Leave out the validator's restatement of the evidence.
+- Photon consistency: a verdict badge plus at most one sentence.
+
+Keep the visible text short:
+- No paragraph longer than two sentences outside a `<details>` element.
+- Write claims, criteria, and labels as plain phrases. Cut words the chip, color, or icon already says.
+- Use the same color for the same meaning everywhere on the page: red for important, missing, and diverges; amber for nit and mixed; green for met, aligns, and additions; gray for pre-existing and insufficient evidence; blue for links and neutral info. Pair every color with a text label or icon so the page reads without color.
+
+Use a clean dashboard design:
+- System font stack, compact type, and zero letter spacing. Stat-tile numbers are the only large text.
+- Neutral page background with white content surfaces.
+- Maximum content width around 1280px. Stat tiles wrap into a grid, and the layout goes to one column below 760px.
 - Borders and spacing for hierarchy; card radius no greater than 8px.
-- No gradients, decorative blobs, nested cards, oversized hero text, external fonts, or decorative images.
+- Data graphics (bars, badges, meters, the flow diagram) are encouraged. Do not add gradients, decorative blobs, nested cards, external fonts, or decorative images.
 - Long paths, snippets, titles, and URLs wrap without overlapping adjacent content.
-- Print styles remove sticky positioning and preserve evidence text and links.
+- Print styles remove sticky positioning and keep evidence text and links. An inline `beforeprint` handler opens every `<details>` element.
 
 The file must be portable and safe:
 - Put all CSS and any optional enhancement JavaScript inline. Use no remote fonts, scripts, stylesheets, images, or other runtime assets.
@@ -184,7 +198,7 @@ The file must be portable and safe:
 - Allow only `https://` source-link destinations. Attribute-escape URLs and add `rel="noreferrer noopener"` to links opened in a new tab.
 - Do not interpolate untrusted values into `<style>`, `<script>`, event-handler attributes, or raw HTML.
 
-After writing, verify that the file is non-empty, starts with `<!doctype html>`, contains the PR title and all accepted finding IDs, and has no external asset tags. Open it in the default browser when the environment supports that operation. If browser launch is unavailable or fails, keep the file and provide its absolute path.
+After writing, verify that the file is non-empty, starts with `<!doctype html>`, contains the PR title and all accepted finding IDs, and has no external asset tags. Also verify that it has the verdict bar, stat tiles, change map, findings, and requirements grid, and that the visible text outside `<details>` elements is under 400 words. If a check fails, rewrite the page. Do not ship a page that is missing a section or that only dumps text. Open it in the default browser when the environment supports that operation. If browser launch is unavailable or fails, keep the file and provide its absolute path.
 
 ### 4c. Findings JSON
 Write the findings file next to the HTML report, with the same basename: `/tmp/pr-review-<repo>-<number>-<timestamp>.json`. It contains:

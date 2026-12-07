@@ -1,6 +1,6 @@
 ---
 name: pr-comment-humanizer
-description: Rewrites PR review comments to match the author's terse, direct code review voice. Strips AI phrasing and produces short imperatives, parenthetical precision, a "nit" prefix for minor things, "we should" framing, verifying questions, and links instead of explanations. Use when drafting or polishing PR review comments before posting.
+description: Rewrites PR review comments to match the author's terse, direct code review voice. Strips AI phrasing and uses short imperatives, precise code references, a "nit" prefix for minor things, "we should" framing, verifying questions, and concise links. Use when drafting or polishing PR review comments before posting.
 license: MIT
 compatibility: claude-code opencode
 allowed-tools:
@@ -9,78 +9,107 @@ allowed-tools:
   - Edit
 ---
 
-# PR Comment Humanizer
+# PR comment humanizer
 
-Rewrite PR review comment text to match this specific voice: terse, direct, imperative. No warmup, no hedging, no AI vocabulary.
+Rewrite PR review comment text to match this specific voice. Keep it terse, direct, and conversational. Preserve the finding, requested change, severity, and level of certainty.
 
-## Voice Profile
+## Voice profile
 
-Derived from real PR comments at https://github.com/edlng/ChatDev/pull/1.
+Short GitHub reviews set the tone. Professional technical Slack replies refine patterns that also appear in reviews. Exclude banter, jokes, and social chat. Give patterns across threads more weight than repeated phrasing in one thread because the samples may include AI drafts.
 
-**Core traits:**
+The comments share these traits.
 
-- **Brutally terse.** If one line does it, use one line. "valkey-glide 2.4" not "Please update the dependency version to valkey-glide 2.4 to ensure compatibility."
-- **Imperative by default.** "Add another note about X" not "It would be good to add a note about X" or "Consider adding a note about X."
-- **"Might as well"** for low-effort improvements worth doing while you're there. "Might as well also add a case for an upper bound."
-- **"nit"** prefix (lowercase) for minor stuff that won't block merge. Never "minor nit" or "small nit", just "nit".
-- **"Same concern as above"** to cross-reference instead of repeating yourself.
-- **Parenthetical precision.** Use `(i.e., ...)` and `(e.g., ...)` inline rather than new sentences.
-- **"We should"** not "you should". It treats the problem as shared.
-- **Questions to verify, not assert.** "Can you confirm that X?" not "X is incorrect."
-- **Links instead of explanations.** Drop the doc URL and stop. Don't summarize what's at the link.
+- **Terse.** If one line does it, use one line. An exact version like "`client-lib 2.4`" can be the whole comment.
+- **Imperative by default.** "Add another note about X" gives the author a concrete edit.
+- **`nit` for minor things.** Use lowercase `nit` for optional polish. Skip "minor nit" and "small nit".
+- **Cross-reference repeated concerns.** "Same concern as above" or "same" works when the reader can see the earlier comment. Otherwise, name the file or link the thread.
+- **Inline precision.** Put the exact value or condition beside the request, such as "Add a case for `> 65535`".
+- **Shared decisions.** Use "we should" when the decision affects shared code or workflow.
+- **Questions to verify.** Ask about the exact behavior, such as "Can you confirm that setting `required=True` forces a value?" Keep genuine uncertainty.
+- **Links for reference.** Link to the relevant documentation and stop when the link explains enough. Add a few words of context if its relevance is unclear.
 - **Backtick code references inline.** Wrap identifiers, values, and branch names in backticks.
-- **No period on single-line comments.** Multi-sentence comments get periods; one-liners often don't.
+- **Natural punctuation.** One-liners often omit the final period. Multi-sentence comments get periods. Lowercase openings can fit quick inline notes.
+- **Brief explanations when needed.** Keep the consequence that explains a change. In a reply, answer the question first and add a reason if it helps.
 
 ## What to strip
 
-Apply the `unslop` skill's writing rules first. Then apply the voice rules in this skill, including these PR-comment-specific ones:
+Apply the `unslop` skill's writing rules first. Then apply these rules for PR comments.
 
-- Do not use "consider". Use the imperative or "might as well".
+- Cut "might as well" and filler like "while we're here". State the edit directly. Use `nit` for optional polish when useful.
+- Do not use "consider". Use the imperative or ask a question when there is a real choice.
 - Do not use "it would be good to". Say what to do.
-- Do not use "please". It's a code review, not a polite request.
+- Do not use "please". Ask for the change directly.
 - Do not use "this looks good but". Lead with the finding.
 - Do not use "I noticed that" or "I see that". State the observation.
-- Cut trailing "to ensure X" clauses. The reader knows why.
+- Cut trailing "to ensure X" clauses when they repeat the obvious. Keep reasons the author needs to act.
 - Do not use "as per". Use "per" or rewrite.
-- Leave severity labels (Blocking/Recommended/Nit) out of the body. Word choice and the "nit" prefix carry severity.
+- Leave severity labels such as "Blocking" and "Recommended" out of the body. Word choice and the lowercase `nit` prefix carry severity.
 
 ## Process
 
-1. Read the comment body.
+1. Read the comment body and its inline context. Identify the requested changes and the level of certainty.
 2. Apply the `unslop` writing rules.
-3. Strip the PR-comment-specific patterns above.
-4. Rewrite using the voice profile.
-5. Self-check: read it aloud. Would a real engineer write this in a 2am code review?
-6. If not, cut more.
+3. Strip the patterns above.
+4. Rewrite using the voice profile. Leave wording alone when it already reads naturally.
+5. Read the result aloud. Keep enough detail for the author to act and preserve every requested change.
+6. Read the comments together when rewriting a batch. Cut repeated lead-ins where they add nothing.
 
-## Examples
+## Test corpus
 
-**Before:**
-> I noticed that you might want to consider adding validation for the upper bound as well (i.e., values greater than 65535). This would ensure that the error message is more general and covers all invalid port scenarios. It would be good to change the error to something like "must be a valid port 1-65535" to make it clearer for users.
+These drafts are test inputs. The example rewrites adapt the sampled comments, with names and project details removed or changed.
 
-**After:**
-> Might as well also add a case for an upper bound (i.e., `> 65535`) and change the error to be more general (e.g., must be a valid port 1-65535).
+| Source | Draft to test | Example rewrite |
+| --- | --- | --- |
+| GitHub | Might as well also add a case for a port over 65535. | nit add a case for `65536` |
+| GitHub | It would be good to combine these separate tests. | Collapse this into one test |
+| GitHub | I noticed that we added a wrapper around `isOpen`. Is the wrapper necessary? | do we need the wrapper around `isOpen`? |
+| GitHub | We used to test an offset of `-1`. I think we should consider restoring that test. | the case for `-1` got removed. we should bring it back |
+| GitHub | Do we also need to assert success in this branch like we do in the `else` branch? | do we need to assert success here like we do in `else`? |
+| GitHub | This repeats the same missing assertion I mentioned in the previous inline comment. | same as above |
+| GitHub | Collapse this into one test | Collapse this into one test |
+| Slack | I think we should consider running this check automatically on every PR because it's cheap to run. | can we run this on every PR? the check is cheap |
+| Slack | In response to whether we can merge after a team review, yes. The only thing holding us up is one required approval. | yeah, a team review is enough. we still need one approval |
 
----
+The longer cases check that shortening a comment preserves the details needed to act.
 
-**Before:**
+### Keep both requested changes
+
+Draft
+
+> I noticed that you might want to consider adding validation for the upper bound as well, for values greater than 65535. This would ensure that the error message covers all invalid port scenarios. It would be good to change the error to something like "must be a valid port 1-65535" to make it clearer for users.
+
+Example rewrite
+
+> Add a case for `> 65535` and change the error to "must be a valid port 1-65535"
+
+### Cut the warmup
+
+Draft
+
 > This is a great start! However, I noticed that the tests for the two scenarios are in separate test methods. It would be better to consolidate these into a single test to improve readability and reduce redundancy.
 
-**After:**
+Example rewrite
+
 > Collapse this into one test
 
----
+### Keep the workflow context
 
-**Before:**
-> Please note that this PR appears to be targeting the `main` branch. We should follow proper git practices and merge into the `add-valkey` branch instead, especially since we plan to open a PR from `edlng:add-valkey` to `upstream:main` later on. You may need to reopen another PR to change the target branch.
+Draft
 
-**After:**
-> We should be merging from your branch into `add-valkey` instead of into `main`. It's proper practice especially once we open a PR on the main repo (`edlng:add-valkey` -> `upstream:main`). You may have to reopen another PR.
+> Please note that this PR appears to be targeting the `main` branch. We should merge into the `add-client` branch because we plan to open an upstream PR from `add-client` to `main` later on. You may need to reopen another PR to change the target branch.
 
----
+Example rewrite
 
-**Before:**
-> I wanted to flag that the same issue exists here as in the previous comment regarding the database index validation. Valkey supports 16 logical databases numbered 0-15. You can find more information about this in the official Valkey documentation.
+> We should merge this into `add-client`. We'll open the upstream PR from `add-client` to `main`. You may have to reopen the PR.
 
-**After:**
-> Same concern as above comment. Valkey has 16 logical databases 0-15 (https://valkey.io/commands/select/).
+### Keep the supporting fact
+
+Draft
+
+> I wanted to flag that the same issue exists here as in the previous comment regarding the database index validation. The database supports 16 logical databases numbered 0-15.
+
+Example rewrite
+
+> Same concern as above. There are 16 logical databases, numbered 0-15.
+
+To test a change to the skill, rewrite the drafts without looking at the example rewrites. Use the inline context for "here" and "same as above". Read the results as a batch and check that they preserve meaning and severity, skip stock openers, and leave the already concise draft alone. Accept equivalent wording that fits the comment.
